@@ -3,585 +3,167 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Novel Workspace</title>
+<meta name="theme-color" content="#242331">\n<link rel="manifest" href="./manifest.webmanifest">\n<link rel="icon" href="./icon.svg" type="image/svg+xml">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n<meta name="apple-mobile-web-app-title" content="余白">
+<title>余白｜同人原稿ワークスペース</title>
 <style>
-:root{
-  --bg:#f5f3ef;
-  --card:#fffdf9;
-  --text:#292723;
-  --muted:#8a847c;
-  --line:#ded8cf;
-  --accent:#6f667f;
-  --accent-soft:#ece8f1;
-  --green:#617765;
-  --yellow:#9b8352;
-  --red:#9a6868;
-  --shadow:0 8px 30px rgba(45,39,31,.07);
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;
-  line-height:1.6;
-}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-.app{max-width:900px;margin:0 auto;padding:28px 18px 60px}
-header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:28px}
-.brand{letter-spacing:.12em;font-size:12px;color:var(--muted);font-weight:700}
-h1{font-family:Georgia,"Times New Roman",serif;font-size:32px;font-weight:500;margin:4px 0}
-.header-actions{display:flex;gap:8px;flex-wrap:wrap}
-.btn{
-  border:1px solid var(--line);background:var(--card);color:var(--text);
-  border-radius:10px;padding:9px 13px;
-}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn.danger{color:var(--red)}
-.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}
-.card{
-  background:var(--card);border:1px solid var(--line);border-radius:16px;
-  padding:20px;box-shadow:var(--shadow);
-}
-.full{grid-column:1/-1}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.section-title h2{font-size:15px;margin:0;letter-spacing:.06em}
-.small{font-size:12px;color:var(--muted)}
-.progress-head{display:flex;justify-content:space-between;align-items:end}
-.progress-num{font-size:38px;font-weight:600;line-height:1}
-.progress-bar{height:12px;background:#e7e2da;border-radius:99px;overflow:hidden;margin:14px 0 16px}
-.progress-fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .25s}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.stat{padding:10px 8px;border:1px solid var(--line);border-radius:10px;text-align:center}
-.stat strong{display:block;font-size:20px}.stat span{font-size:11px;color:var(--muted)}
-.scene-list{display:grid;gap:10px}
-.scene{
-  border:1px solid var(--line);border-radius:12px;padding:13px 14px;
-  display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;
-}
-.scene:hover{border-color:#c9c0d3}
-.scene-check{width:21px;height:21px;margin-top:3px}
-.scene-title{font-weight:600}
-.scene-meta{font-size:12px;color:var(--muted);margin-top:3px}
-.scene-actions{display:flex;gap:5px;align-items:center}
-.icon-btn{border:0;background:transparent;padding:4px;color:var(--muted)}
-.badge{font-size:11px;padding:3px 8px;border-radius:99px;white-space:nowrap}
-.badge.done{background:#e5eee7;color:var(--green)}
-.badge.writing{background:#eeeaf4;color:var(--accent)}
-.badge.idea{background:#f3eddf;color:var(--yellow)}
-.badge.todo{background:#eeeae4;color:#777168}
-.empty{text-align:center;color:var(--muted);padding:25px 10px}
-.todo-list{display:grid;gap:8px}
-.todo{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #eee9e2}
-.todo:last-child{border-bottom:0}
-.todo input{margin-top:5px}
-.todo.done label{text-decoration:line-through;color:var(--muted)}
-.todo-date{font-size:11px;color:var(--muted);display:block}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-label{font-size:12px;color:var(--muted);display:block;margin-bottom:5px}
-input,textarea,select{
-  width:100%;border:1px solid var(--line);background:#fff;border-radius:9px;
-  padding:10px;color:var(--text);outline:none;
-}
-textarea{min-height:100px;resize:vertical}
-input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.modal-backdrop{
-  position:fixed;inset:0;background:rgba(30,27,24,.38);display:none;
-  align-items:center;justify-content:center;padding:18px;z-index:10;
-}
-.modal-backdrop.open{display:flex}
-.modal{background:var(--card);width:min(620px,100%);max-height:90vh;overflow:auto;border-radius:18px;padding:22px}
-.modal h2{margin:0 0 18px;font-size:20px}
-.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
-.field{margin-bottom:13px}
-.settings-note{font-size:12px;color:var(--muted);background:#f3f0ea;padding:10px;border-radius:9px}
-.log-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
-.log-summary>div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#faf8f4}
-.log-summary strong{font-size:25px;margin:0 4px 0 8px}
-.log-summary span:last-child{font-size:12px;color:var(--muted)}
-.chart-wrap{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
-.chart-title{display:flex;justify-content:space-between;margin-bottom:10px;font-size:13px;font-weight:600}
-.writing-chart{height:180px;display:flex;align-items:flex-end;gap:6px;padding:8px 2px 0;border-bottom:1px solid var(--line)}
-.chart-day{height:100%;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px}
-.chart-value{font-size:9px;color:var(--muted);height:14px;white-space:nowrap}
-.chart-bar{width:100%;max-width:30px;min-height:2px;background:var(--accent);border-radius:5px 5px 0 0}
-.chart-date{font-size:9px;color:var(--muted);white-space:nowrap}
-.log-list{display:grid;gap:7px;margin-top:12px}
-.log-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 11px;border-bottom:1px solid #eee9e2}
-.log-row strong{font-size:14px}.log-row small{color:var(--muted);display:block}
-@media(max-width:700px){.log-summary{grid-template-columns:1fr}.writing-chart{gap:3px}.chart-value,.chart-date{font-size:8px}}
-@media(max-width:700px){
-  .app{padding:20px 12px 45px}
-  header{display:block}
-  .header-actions{margin-top:12px}
-  .grid{grid-template-columns:1fr}
-  .full{grid-column:auto}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .scene{grid-template-columns:auto 1fr}
-  .scene-actions{grid-column:2;justify-content:flex-start}
-  h1{font-size:28px}
-}
+:root{--bg:#f4f2f0;--paper:#fffefa;--ink:#292832;--muted:#85818b;--line:#e8e3e0;--accent:#6e617f;--accent2:#d8cbdc;--pink:#ead7df;--navy:#34384d;--green:#718477;--shadow:0 8px 28px #30283b0c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;line-height:1.6}button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:1440px;margin:auto;min-height:100vh}.top{background:var(--navy);color:white;padding:22px 28px 18px;display:flex;justify-content:space-between;align-items:center;gap:18px}.brand{font-family:Georgia,serif;font-size:26px;letter-spacing:.14em}.sub{font-size:11px;letter-spacing:.18em;color:#d6d2dc}.projectline{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.projectline input{background:#ffffff14;border:1px solid #ffffff35;color:white;border-radius:7px;padding:8px 10px;min-width:190px}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.top button,.btn{border:1px solid var(--line);background:white;color:var(--ink);border-radius:7px;padding:8px 12px;font-size:12px}.top button{background:#ffffff16;color:white;border-color:#ffffff40}.tabs{display:flex;gap:4px;padding:12px 22px;background:#fffefa;border-bottom:1px solid var(--line);overflow:auto}.tab{border:0;background:transparent;padding:10px 14px;color:var(--muted);white-space:nowrap;border-radius:7px}.tab.active{background:#eee8f0;color:var(--accent);font-weight:700}.main{padding:24px;}.view{display:none}.view.active{display:block}.heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}.eyebrow{font-size:10px;letter-spacing:.18em;color:var(--accent);font-weight:700}.heading h1{font-family:Georgia,serif;font-size:26px;font-weight:500;margin:2px 0}.muted{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px;box-shadow:var(--shadow);min-width:0}.panel h3{font-size:14px;margin:0 0 12px}.stat{grid-column:span 3}.stat strong{font-family:Georgia,serif;font-size:30px;font-weight:500;display:block}.stat small{color:var(--muted)}.wide{grid-column:span 8}.side{grid-column:span 4}.half{grid-column:span 6}.full{grid-column:1/-1}.field{display:flex;flex-direction:column;gap:5px;margin:10px 0}.field label{font-size:11px;color:var(--muted)}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:7px;padding:9px 10px;background:#fff;color:var(--ink);outline-color:var(--accent2)}textarea{resize:vertical;min-height:100px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.btn.primary{background:var(--accent);color:white;border-color:var(--accent)}.btn.soft{background:#f1edf2;color:var(--accent);border-color:#e8dfea}.btn.danger{color:#a24f5b}.btn.small{padding:5px 9px;font-size:11px}.progress{height:8px;background:#eee9e7;border-radius:9px;overflow:hidden}.progress span{height:100%;display:block;background:var(--accent);border-radius:9px}.list{display:flex;flex-direction:column;gap:9px}.item{border:1px solid var(--line);border-radius:9px;padding:12px;background:white}.itemtop{display:flex;justify-content:space-between;gap:8px;align-items:center}.item h4{margin:0;font-size:14px}.tag{font-size:10px;padding:3px 7px;border-radius:20px;background:#f0edf1;color:var(--accent)}.item p{font-size:12px;color:var(--muted);white-space:pre-wrap;margin:7px 0}.item .progress{margin-top:9px}.empty{padding:26px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--line);border-radius:9px}.note{border-left:3px solid var(--pink);padding:9px 12px;background:#fbf7f7;border-radius:0 7px 7px 0;font-size:12px;color:#6f6670}.scene-layout{display:grid;grid-template-columns:300px 1fr;gap:14px}.scene-list{max-height:70vh;overflow:auto}.scene-entry{padding:10px;border-bottom:1px solid var(--line);cursor:pointer}.scene-entry.selected{background:#f0edf2;border-radius:7px}.scene-entry b{font-size:12px}.scene-entry small{display:block;color:var(--muted);font-size:10px}.editor{min-height:65vh}.editor textarea{min-height:180px}.editor .prose{min-height:360px;font-size:14px;line-height:1.9}.sticky{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}.sticky-note{background:#fbf2df;border:1px solid #eee4cf;padding:12px;border-radius:5px;margin:0 0 12px;white-space:pre-wrap;font-size:13px;min-height:100px}.sticky-note:nth-child(3n+2){background:#f3edf5;border-color:#e8deeb}.sticky-note:nth-child(3n){background:#edf2ef;border-color:#dce8df}.sticky-note footer{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:var(--muted);font-size:10px}.drag-handle{border:0;background:transparent;color:#81778a;font-size:21px;line-height:1;padding:3px 7px;touch-action:none;cursor:grab;border-radius:5px}.drag-handle:active{background:#e9e1ec}.sortable-card{position:relative}.sortable-card.dragging{opacity:.35;outline:2px dashed var(--accent)}.sortable-card.drop-target{outline:2px solid var(--accent);outline-offset:2px}.sort-hint{font-size:10px;color:var(--muted);margin:0 0 10px}.chart{width:100%;height:190px;display:block}.dayrow{display:grid;grid-template-columns:110px 1fr 65px;gap:10px;align-items:center;margin:8px 0;font-size:11px}.dayrow .progress{height:10px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.calday{background:white;border:1px solid var(--line);border-radius:6px;min-height:68px;padding:5px;font-size:10px}.calday b{display:block}.calday.today{border-color:var(--accent);background:#f4eff5}.calday small{color:var(--accent)}.footer{padding:15px 24px;color:var(--muted);font-size:10px;text-align:center}.hidden{display:none!important}
+@media(max-width:800px){.sticky{grid-template-columns:repeat(2,minmax(0,1fr))}.top{align-items:flex-start;flex-direction:column;padding:18px}.main{padding:14px}.stat{grid-column:span 6}.wide,.side,.half{grid-column:1/-1}.scene-layout{grid-template-columns:1fr}.scene-list{max-height:220px}.sticky{columns:2}.heading{align-items:flex-start;flex-direction:column}.top-actions{width:100%}.top-actions button{flex:1}}
+@media(max-width:430px){.sticky{grid-template-columns:1fr}.calday{min-height:54px;padding:3px}.dayrow{grid-template-columns:80px 1fr 48px}.brand{font-size:23px}}
 </style>
-
-<style>
-.backup-panel{margin-top:32px;padding:24px;border:1px solid rgba(80,55,75,.14);border-radius:20px;background:rgba(255,255,255,.72);box-shadow:0 8px 28px rgba(70,45,65,.06)}
-.section-title-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.section-title-row h2{margin:.2rem 0 0}
-.save-dot{font-size:18px;color:#9a8c98;transition:color .2s ease}
-.save-dot.saved{color:#78a889}.save-dot.saving{color:#d5a15c}
-.backup-status{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
-.backup-status>div{padding:14px 16px;border-radius:14px;background:#faf7fa}
-.status-label{display:block;font-size:12px;opacity:.65;margin-bottom:5px}
-.backup-status strong{display:block;font-size:13px;font-weight:600}
-.backup-actions{display:flex;flex-wrap:wrap;gap:10px}
-.backup-actions button{border:0;border-radius:999px;padding:11px 16px;cursor:pointer;font:inherit}
-.primary-btn{background:#493b48;color:#fff}.secondary-btn{background:#eee8ed;color:#493b48}
-.backup-note{margin:14px 0 0;font-size:12px;line-height:1.7;opacity:.7}
-@media (max-width:600px){.backup-panel{padding:18px}.backup-status{grid-template-columns:1fr}.backup-actions button{width:100%}}
-</style>
-
 </head>
 <body>
-<div class="app" id="app">
-<header>
-  <div>
-    <div class="brand">NOVEL WORKSPACE</div>
-    <h1 id="workTitle">新しい原稿</h1>
-    <div class="small">ページ数ではなく、「書きたいこと」で進捗を管理する。</div>
-  </div>
-  <div class="header-actions">
-    <button class="btn" id="editWorkBtn">作品設定</button>
-    <button class="btn" id="exportBtn">バックアップ</button>
-    <label class="btn" style="cursor:pointer">復元<input id="importInput" type="file" accept=".json" hidden></label>
-  </div>
+<div class="app">
+<header class="top">
+ <div><div class="brand">余白 <span style="font-size:12px;letter-spacing:.05em">/ YOHaku</span></div><div class="sub">DOUJIN MANUSCRIPT WORKSPACE</div></div>
+ <div class="projectline"><select id="projectSelect" aria-label="作品を切り替え" style="width:auto;max-width:180px;background:#ffffff14;border:1px solid #ffffff35;color:white;border-radius:7px;padding:8px"><option>作品を選択</option></select><button id="newProject">＋ 新しい作品</button><input id="projectName" value="新しい原稿" aria-label="作品名"><span class="sub">締切</span><input id="deadline" type="date" aria-label="締切日"></div>
+ <div class="top-actions"><button id="exportBtn">バックアップを書き出す</button><button id="importBtn">バックアップを読み込む</button><input id="importFile" type="file" accept="application/json" class="hidden"></div>
 </header>
-
-<div class="grid">
-  <section class="card">
-    <div class="progress-head">
-      <div>
-        <div class="small">作品全体の進捗</div>
-        <div class="small" id="progressDetail">0 / 0 シーン完成</div>
-      </div>
-      <div class="progress-num" id="progressNum">0%</div>
-    </div>
-    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-    <div class="stats">
-      <div class="stat"><strong id="doneCount">0</strong><span>完成</span></div>
-      <div class="stat"><strong id="writingCount">0</strong><span>執筆中</span></div>
-      <div class="stat"><strong id="ideaCount">0</strong><span>構想中</span></div>
-      <div class="stat"><strong id="todoCount">0</strong><span>未着手</span></div>
-    </div>
-  </section>
-
-  <section class="card">
-    <div class="section-title"><h2>今日やること</h2><button class="btn primary" id="addTodoBtn">＋ 追加</button></div>
-    <div class="todo-list" id="todayList"></div>
-  </section>
-
-  <section class="card full">
-    <div class="section-title">
-      <h2>SCENES</h2>
-      <button class="btn primary" id="addSceneBtn">＋ シーンを追加</button>
-    </div>
-    <div class="scene-list" id="sceneList"></div>
-  </section>
-
-  <section class="card full">
-    <div class="section-title"><h2>執筆ログ</h2><button class="btn primary" id="addLogBtn">＋ 今日の記録</button></div>
-    <div class="log-summary">
-      <div><span class="small">今日</span><strong id="todayChars">0</strong><span>字</span></div>
-      <div><span class="small">今週</span><strong id="weekChars">0</strong><span>字</span></div>
-      <div><span class="small">累計</span><strong id="totalChars">0</strong><span>字</span></div>
-    </div>
-    <div class="chart-wrap"><div class="chart-title"><span>直近14日の執筆量</span><span class="small">文字数 / 日</span></div><div id="writingChart" class="writing-chart"></div></div>
-    <div class="log-list" id="logList"></div>
-  </section>
-  <section class="card full">
-    <div class="section-title"><h2>予定</h2><span class="small">時間ではなく「何を進めるか」で管理</span></div>
-    <div class="todo-list" id="scheduleList"></div>
-  </section>
-</div>
-</div>
-
-<div class="modal-backdrop" id="sceneModal">
-  <div class="modal">
-    <h2 id="sceneModalTitle">シーンを追加</h2>
-    <form id="sceneForm">
-      <input type="hidden" id="sceneId">
-      <div class="field"><label>シーン名</label><input id="sceneName" required placeholder="例：夕食"></div>
-      <div class="field"><label>このシーンで書きたいこと</label><textarea id="sceneNote" placeholder="例：龍が楽の疲れに気づく。仕事の話をする。"></textarea></div>
-      <div class="field">
-        <label>状態</label>
-        <select id="sceneStatus">
-          <option value="todo">未着手</option>
-          <option value="idea">構想中</option>
-          <option value="writing">執筆中</option>
-          <option value="done">完成</option>
-        </select>
-      </div>
-      <div class="modal-actions"><button type="button" class="btn" data-close="sceneModal">キャンセル</button><button class="btn primary">保存</button></div>
-    </form>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="workModal">
-  <div class="modal">
-    <h2>作品設定</h2>
-    <form id="workForm">
-      <div class="field"><label>作品タイトル</label><input id="workName" required></div>
-      <div class="field"><label>メモ</label><textarea id="workMemo" placeholder="作品全体のメモ、テーマ、目標など"></textarea></div>
-      <div class="settings-note">データはこのブラウザに自動保存されます。端末間同期はまだ行いません。定期的に「バックアップ」でJSONを保存しておくと安心です。</div>
-      <div class="modal-actions"><button type="button" class="btn" data-close="workModal">キャンセル</button><button class="btn primary">保存</button></div>
-    </form>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="logModal"><div class="modal">
-<h2>執筆ログ</h2><form id="logForm">
-<div class="field"><label>日付</label><input id="logDate" type="date" required></div>
-<div class="field"><label>今日書いた文字数</label><input id="logChars" type="number" min="0" step="1" required placeholder="例：1250"></div>
-<div class="field"><label>メモ（任意）</label><textarea id="logMemo" placeholder="例：夕食シーンを1200字くらい進めた。"></textarea></div>
-<div class="modal-actions"><button type="button" class="btn" data-close="logModal">キャンセル</button><button class="btn primary">保存</button></div>
-</form></div></div>
-<div class="modal-backdrop" id="todoModal">
-  <div class="modal">
-    <h2>予定を追加</h2>
-    <form id="todoForm">
-      <div class="field"><label>やること</label><input id="todoText" required placeholder="例：夕食シーンの続きを書く"></div>
-      <div class="field"><label>日付</label><input id="todoDate" type="date" required></div>
-      <div class="modal-actions"><button type="button" class="btn" data-close="todoModal">キャンセル</button><button class="btn primary">追加</button></div>
-    </form>
-  </div>
-</div>
-
-<script>
-const KEY = "novelWorkspace_v1";
-const defaultState = {
-  work:{title:"新しい原稿",memo:""},
-  scenes:[],
-  todos:[],
-  logs:[],
-  history:[]
-};
-let state = load();
-
-function load(){
-  try{
-    const raw=localStorage.getItem(KEY);
-    const loaded = raw ? {...defaultState,...JSON.parse(raw)} : structuredClone(defaultState);
-    loaded.logs = Array.isArray(loaded.logs) ? loaded.logs : [];
-    return loaded;
-  }catch(e){ return structuredClone(defaultState); }
-}
-function save(){
-  localStorage.setItem(KEY,JSON.stringify(state));
-}
-function today(){
-  const d=new Date();
-  return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
-}
-function esc(s){
-  return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));
-}
-function statusLabel(s){return {todo:"未着手",idea:"構想中",writing:"執筆中",done:"完成"}[s]||"未着手";}
-function calcProgress(){
-  const weights={todo:0,idea:.2,writing:.5,done:1};
-  if(!state.scenes.length)return 0;
-  return Math.round(state.scenes.reduce((a,s)=>a+(weights[s.status]??0),0)/state.scenes.length*100);
-}
-function render(){
-  document.getElementById("workTitle").textContent=state.work.title||"新しい原稿";
-  const p=calcProgress();
-  document.getElementById("progressNum").textContent=p+"%";
-  document.getElementById("progressFill").style.width=p+"%";
-  const done=state.scenes.filter(s=>s.status==="done").length;
-  document.getElementById("progressDetail").textContent=`${done} / ${state.scenes.length} シーン完成`;
-  for(const [id,status] of [["doneCount","done"],["writingCount","writing"],["ideaCount","idea"],["todoCount","todo"]]){
-    document.getElementById(id).textContent=state.scenes.filter(s=>s.status===status).length;
-  }
-  renderScenes();
-  renderTodos();
-  renderSchedule();
-  renderLogs();
-}
-function renderScenes(){
-  const el=document.getElementById("sceneList");
-  if(!state.scenes.length){el.innerHTML='<div class="empty">まだシーンがありません。<br>「＋ シーンを追加」から、書きたい場面を登録してみよう。</div>';return;}
-  el.innerHTML=state.scenes.map(s=>`
-    <article class="scene">
-      <input class="scene-check" type="checkbox" ${s.status==="done"?"checked":""} data-complete="${esc(s.id)}" aria-label="${esc(s.name)}を完成にする">
-      <div>
-        <div class="scene-title">${esc(s.name)}</div>
-        ${s.note?`<div class="scene-meta">${esc(s.note).replace(/\n/g,"<br>")}</div>`:""}
-        <div style="margin-top:7px"><span class="badge ${s.status}">${statusLabel(s.status)}</span></div>
-      </div>
-      <div class="scene-actions">
-        <button class="icon-btn" data-edit="${esc(s.id)}">編集</button>
-        <button class="icon-btn" data-delete="${esc(s.id)}">削除</button>
-      </div>
-    </article>`).join("");
-  el.querySelectorAll("[data-complete]").forEach(x=>x.addEventListener("change",()=>{
-    const s=state.scenes.find(v=>v.id===x.dataset.complete);
-    if(s){s.status=x.checked?"done":"writing"; save(); snapshot(); render();}
-  }));
-  el.querySelectorAll("[data-edit]").forEach(x=>x.addEventListener("click",()=>openScene(x.dataset.edit)));
-  el.querySelectorAll("[data-delete]").forEach(x=>x.addEventListener("click",()=>{
-    if(confirm("このシーンを削除しますか？")){state.scenes=state.scenes.filter(s=>s.id!==x.dataset.delete);save();snapshot();render();}
-  }));
-}
-function renderTodos(){
-  const list=state.todos.filter(t=>t.date===today());
-  const el=document.getElementById("todayList");
-  el.innerHTML=list.length?list.map(todoHTML).join(""):'<div class="empty">今日はまだ予定なし。</div>';
-  bindTodoChecks(el);
-}
-function renderSchedule(){
-  const el=document.getElementById("scheduleList");
-  const sorted=[...state.todos].sort((a,b)=>a.date.localeCompare(b.date));
-  el.innerHTML=sorted.length?sorted.map(todoHTML).join(""):'<div class="empty">予定を追加すると、ここに表示されます。</div>';
-  bindTodoChecks(el);
-}
-function todoHTML(t){
-  return `<div class="todo ${t.done?"done":""}">
-    <input type="checkbox" ${t.done?"checked":""} data-todo="${esc(t.id)}">
-    <label><span>${esc(t.text)}</span><span class="todo-date">${esc(t.date)}</span></label>
-    <button class="icon-btn" data-del-todo="${esc(t.id)}">削除</button>
-  </div>`;
-}
-function bindTodoChecks(el){
-  el.querySelectorAll("[data-todo]").forEach(x=>x.addEventListener("change",()=>{
-    const t=state.todos.find(v=>v.id===x.dataset.todo); if(t){t.done=x.checked;save();render();}
-  }));
-  el.querySelectorAll("[data-del-todo]").forEach(x=>x.addEventListener("click",()=>{
-    state.todos=state.todos.filter(t=>t.id!==x.dataset.delTodo);save();render();
-  }));
-}
-
-function renderLogs(){
-  const logs=[...state.logs].sort((a,b)=>b.date.localeCompare(a.date));
-  const t=today(), now=new Date(t+"T00:00:00");
-  const todayChars=state.logs.filter(x=>x.date===t).reduce((a,x)=>a+Number(x.chars||0),0);
-  const day=now.getDay(), monday=new Date(now);
-  monday.setDate(now.getDate()-(day===0?6:day-1));
-  const weekChars=state.logs.filter(x=>{const d=new Date(x.date+"T00:00:00");return d>=monday&&d<=now;}).reduce((a,x)=>a+Number(x.chars||0),0);
-  const totalChars=state.logs.reduce((a,x)=>a+Number(x.chars||0),0);
-  document.getElementById("todayChars").textContent=todayChars.toLocaleString();
-  document.getElementById("weekChars").textContent=weekChars.toLocaleString();
-  document.getElementById("totalChars").textContent=totalChars.toLocaleString();
-  const days=[];
-  for(let i=13;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);const key=d.toISOString().slice(0,10);
-    const chars=state.logs.filter(x=>x.date===key).reduce((a,x)=>a+Number(x.chars||0),0);
-    days.push({key,chars,label:`${d.getMonth()+1}/${d.getDate()}`});}
-  const max=Math.max(...days.map(x=>x.chars),1);
-  document.getElementById("writingChart").innerHTML=days.map(x=>`<div class="chart-day" title="${esc(x.label)}：${x.chars.toLocaleString()}字"><div class="chart-value">${x.chars?x.chars.toLocaleString():""}</div><div class="chart-bar" style="height:${Math.max(2,x.chars/max*105)}px"></div><div class="chart-date">${esc(x.label)}</div></div>`).join("");
-  const list=document.getElementById("logList");
-  list.innerHTML=logs.slice(0,10).map(x=>`<div class="log-row"><div><strong>${esc(x.date.slice(5).replace("-","/"))}</strong>${x.memo?`<small>${esc(x.memo)}</small>`:""}</div><strong>${Number(x.chars||0).toLocaleString()}字</strong><button class="icon-btn" data-del-log="${esc(x.id)}">削除</button></div>`).join("")||'<div class="empty">まだ執筆ログがありません。</div>';
-  list.querySelectorAll("[data-del-log]").forEach(b=>b.addEventListener("click",()=>{state.logs=state.logs.filter(x=>x.id!==b.dataset.delLog);save();render();}));
-}
-function openModal(id){document.getElementById(id).classList.add("open")}
-function closeModal(id){document.getElementById(id).classList.remove("open")}
-function openScene(id=null){
-  document.getElementById("sceneForm").reset();
-  document.getElementById("sceneId").value="";
-  document.getElementById("sceneModalTitle").textContent=id?"シーンを編集":"シーンを追加";
-  if(id){
-    const s=state.scenes.find(x=>x.id===id);
-    if(s){
-      document.getElementById("sceneId").value=s.id;
-      document.getElementById("sceneName").value=s.name;
-      document.getElementById("sceneNote").value=s.note||"";
-      document.getElementById("sceneStatus").value=s.status;
-    }
-  }
-  openModal("sceneModal");
-}
-function snapshot(){
-  const p=calcProgress();
-  const d=today();
-  const last=state.history[state.history.length-1];
-  if(!last || last.date!==d){
-    state.history.push({date:d,progress:p});
-  }else{last.progress=p;}
-  save();
-}
-document.getElementById("addSceneBtn").addEventListener("click",()=>openScene());
-document.getElementById("sceneForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  const id=document.getElementById("sceneId").value;
-  const item={
-    id:id||crypto.randomUUID(),
-    name:document.getElementById("sceneName").value.trim(),
-    note:document.getElementById("sceneNote").value.trim(),
-    status:document.getElementById("sceneStatus").value
-  };
-  if(id) state.scenes=state.scenes.map(s=>s.id===id?item:s); else state.scenes.push(item);
-  save();snapshot();closeModal("sceneModal");render();
-});
-document.getElementById("editWorkBtn").addEventListener("click",()=>{
-  document.getElementById("workName").value=state.work.title;
-  document.getElementById("workMemo").value=state.work.memo;
-  openModal("workModal");
-});
-document.getElementById("workForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  state.work.title=document.getElementById("workName").value.trim()||"新しい原稿";
-  state.work.memo=document.getElementById("workMemo").value.trim();
-  save();closeModal("workModal");render();
-});
-document.getElementById("addTodoBtn").addEventListener("click",()=>{
-  document.getElementById("todoForm").reset();
-  document.getElementById("todoDate").value=today();
-  openModal("todoModal");
-});
-document.getElementById("todoForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  state.todos.push({
-    id:crypto.randomUUID(),
-    text:document.getElementById("todoText").value.trim(),
-    date:document.getElementById("todoDate").value,
-    done:false
-  });
-  save();closeModal("todoModal");render();
-});
-document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>closeModal(b.dataset.close)));
-document.querySelectorAll(".modal-backdrop").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")}));
-
-document.getElementById("addLogBtn").addEventListener("click",()=>{
-  document.getElementById("logForm").reset();
-  document.getElementById("logDate").value=today();
-  openModal("logModal");
-});
-document.getElementById("logForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  const date=document.getElementById("logDate").value;
-  const chars=Math.max(0,Number(document.getElementById("logChars").value)||0);
-  const memo=document.getElementById("logMemo").value.trim();
-  const existing=state.logs.find(x=>x.date===date);
-  if(existing){existing.chars=chars;existing.memo=memo;}
-  else state.logs.push({id:crypto.randomUUID(),date,chars,memo});
-  save();closeModal("logModal");render();
-});
-document.getElementById("exportBtn").addEventListener("click",()=>{
-  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);
-  a.download=`novel-workspace-backup-${today()}.json`;
-  a.click();
-  URL.revokeObjectURL(a.href);
-});
-document.getElementById("importInput").addEventListener("change",async e=>{
-  const file=e.target.files[0]; if(!file)return;
-  try{
-    const imported=JSON.parse(await file.text());
-    if(!imported.work||!Array.isArray(imported.scenes)||!Array.isArray(imported.todos)||!Array.isArray(imported.logs))throw new Error();
-    state=imported;save();render();alert("バックアップを復元しました。");
-  }catch{alert("このファイルは読み込めませんでした。");}
-  e.target.value="";
-});
-snapshot();
-render();
-</script>
-
-<section class="backup-panel">
-  <div class="section-title-row">
-    <div>
-      <div class="eyebrow">DATA SAFETY</div>
-      <h2>データ保存</h2>
-    </div>
-    <span class="save-dot" id="saveDot" title="保存状態">●</span>
-  </div>
-  <div class="backup-status">
-    <div><span class="status-label">最終保存</span><strong id="lastSavedAt">まだ保存されていません</strong></div>
-    <div><span class="status-label">最終バックアップ</span><strong id="lastBackupAt">まだバックアップしていません</strong></div>
-  </div>
-  <div class="backup-actions">
-    <button type="button" class="primary-btn" id="backupBtn">📦 バックアップする</button>
-    <button type="button" class="secondary-btn" id="restoreBtn">🔄 バックアップから復元</button>
-    <input type="file" id="restoreFile" accept=".json,application/json" hidden>
-  </div>
-  <p class="backup-note">入力内容はこのブラウザに自動保存されます。バックアップすると、作品データをJSONファイルとして保存できます。ブラウザのデータを削除した場合に備えて、定期的にバックアップしてください。</p>
+<nav class="tabs">
+ <button class="tab active" data-view="home">概要</button><button class="tab" data-view="ideas">思考・付箋</button><button class="tab" data-view="scenes">シーン設計</button><button class="tab" data-view="writing">小説執筆</button><button class="tab" data-view="progress">進捗・スケジュール</button>
+</nav>
+<main class="main">
+<section id="home" class="view active">
+ <div class="heading"><div><div class="eyebrow">YOUR MANUSCRIPT, YOUR PACE</div><h1>原稿の現在地</h1><div class="muted">考える、組み立てる、書く。制作の流れをひとつに。</div></div><button class="btn primary" onclick="switchView('scenes')">＋ シーンを追加</button></div>
+ <div class="grid">
+  <div class="panel stat"><small>シーン数</small><strong id="statScenes">0</strong><small>登録したシーン</small></div>
+  <div class="panel stat"><small>本文文字数</small><strong id="statChars">0</strong><small>執筆エリアの合計</small></div>
+  <div class="panel stat"><small>完成シーン</small><strong id="statDone">0</strong><small>完了にしたシーン</small></div>
+  <div class="panel stat"><small>締切まで</small><strong id="statDays">—</strong><small id="deadlineLabel">締切未設定</small></div>
+  <div class="panel wide"><h3>制作進捗</h3><div class="row" style="justify-content:space-between"><b id="overall">0%</b><span class="muted">シーンごとの進捗率の平均</span></div><div class="progress" style="margin:10px 0 17px"><span id="overallBar" style="width:0%"></span></div><h3>最近のシーン</h3><div id="recentScenes" class="list"></div></div>
+  <div class="panel side"><h3>今日の記録</h3><div class="field"><label>今日書いた文字数</label><input id="todayCount" type="number" min="0" placeholder="例：800"></div><div class="field"><label>ひとことメモ</label><textarea id="todayMemo" style="min-height:75px" placeholder="進んだこと、気づいたこと"></textarea></div><button class="btn primary" id="saveToday">今日の記録を保存</button><div class="note" style="margin-top:13px">文字数は毎日の積み上げとして記録。本文エリアの文字数とは別に管理できます。</div></div>
+  <div class="panel full"><h3>直近7日間の執筆</h3><div id="weekChart"></div></div>
+ </div>
 </section>
-
-
+<section id="ideas" class="view">
+ <div class="heading"><div><div class="eyebrow">THINKING & FRAGMENTS</div><h1>思考・付箋メモ</h1><div class="muted">順番の決まっていないアイデアも、断片のまま置いておく。</div></div></div>
+ <div class="grid"><div class="panel side"><h3>付箋を追加</h3><div class="field"><label>タイトル（任意）</label><input id="noteTitle" placeholder="例：楽が言いそうなこと"></div><div class="field"><label>メモ</label><textarea id="noteBody" placeholder="台詞、情景、テーマ、調べたいこと……"></textarea></div><div class="field"><label>分類</label><select id="noteType"><option>アイデア</option><option>台詞</option><option>情景</option><option>設定</option><option>要確認</option></select></div><button class="btn primary" id="addNote">付箋を置く</button></div><div class="panel wide"><div class="itemtop"><h3>メモの置き場</h3><span class="muted" id="noteCount">0件</span></div><p class="sort-hint">≡ を長押ししてドラッグすると、プロットの順番を入れ替えられます。</p><div id="notes" class="sticky"></div></div></div>
+</section>
+<section id="scenes" class="view">
+ <div class="heading"><div><div class="eyebrow">SCENE BLUEPRINT</div><h1>シーン設計</h1><div class="muted">章立てより細かい単位で、場面の役割や描写したいことを整理。</div></div><button class="btn primary" id="addScene">＋ シーンを追加</button></div>
+ <div class="scene-layout"><div class="panel"><div class="itemtop"><h3>シーン一覧</h3><span class="muted" id="sceneCount">0件</span></div><p class="sort-hint">≡ を長押ししてシーンの順番を変更できます。</p><div id="sceneList" class="scene-list"></div></div><div class="panel editor" id="sceneEditor"><div class="empty">左の「シーンを追加」から、最初のシーンを作成してください。</div></div></div>
+</section>
+<section id="writing" class="view">
+ <div class="heading"><div><div class="eyebrow">MANUSCRIPT</div><h1>小説執筆</h1><div class="muted">シーンを選んで本文を執筆。入力内容は自動保存されます。</div></div><button class="btn" id="exportText">本文をテキストで書き出す</button></div>
+ <div class="panel"><div class="row"><div class="field" style="flex:2"><label>執筆するシーン</label><select id="writeScene"></select></div><div class="field"><label>このシーンの文字数</label><strong id="writeChars" style="padding:8px 0">0字</strong></div></div><div class="field"><label>本文 <span class="muted">（標準：空白・改行を除く）</span></label><textarea id="manuscript" class="prose" placeholder="ここから本文を書く……"></textarea></div><div class="row" style="justify-content:flex-start"><span class="muted" id="rawWriteChars"></span></div><div class="row"><span class="muted" id="autosaveStatus">自動保存</span><span class="muted" id="totalWriteChars" style="text-align:right">合計 0字</span></div></div>
+</section>
+<section id="progress" class="view">
+ <div class="heading"><div><div class="eyebrow">PACE & DEADLINE</div><h1>進捗・スケジュール</h1><div class="muted">日々の記録と締切を見ながら、次の一歩を決める。</div></div></div>
+ <div class="grid"><div class="panel wide"><h3>日別執筆記録</h3><div id="dailyLog"></div></div><div class="panel side"><h3>進捗の考え方</h3><div class="note">シーンごとの進捗率は手動で更新できます。本文を書いた量だけで完成度を決めず、構成・推敲・確認も含めて自分の感覚で調整してください。</div><div class="field"><label>目標文字数（任意）</label><input id="targetChars" type="number" min="0" placeholder="例：30000"></div><div id="targetSummary" class="muted">目標未設定</div><div class="field"><label>原稿全体のメモ</label><textarea id="projectMemo" placeholder="今回の原稿で大事にしたいこと"></textarea></div></div><div class="panel full"><h3>締切までのカレンダー</h3><div class="muted" style="margin-bottom:10px">日付は今日を含む前後の期間を表示します。</div><div id="calendar" class="calendar"></div></div></div>
+</section>
+</main><div class="footer">余白 / YOHaku · データはこのブラウザ内に保存されます。定期的にバックアップを書き出してください。<br><span id="appMode">ブラウザ版</span></div>
+</div>
 <script>
-(function(){
-  const STORAGE_KEY='novelWorkspaceData';
-  const SAVED_AT_KEY='novelWorkspaceLastSavedAt';
-  const BACKUP_AT_KEY='novelWorkspaceLastBackupAt';
-  const $=id=>document.getElementById(id);
-  const dot=$('saveDot'), saved=$('lastSavedAt'), backed=$('lastBackupAt');
+const KEY='yohaku_doujin_workspace_v1';
+const $=id=>document.getElementById(id);
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+let data={id:'p-'+Date.now(),project:'新しい原稿',deadline:'',notes:[],scenes:[],logs:{},target:0,memo:'',selected:null};
+let projects=[],activeProjectId=data.id;
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v?.projects){projects=v.projects;activeProjectId=v.activeProjectId||projects[0]?.id;data=projects.find(x=>x.id===activeProjectId)||projects[0]||data;}else if(v){data={...data,...v,id:v.id||'p-'+Date.now()};projects=[data];activeProjectId=data.id;}else{projects=[data];}}catch(e){projects=[data];}}
+function save(){data.project=$('projectName').value;data.deadline=$('deadline').value;data.target=+$('targetChars').value||0;data.memo=$('projectMemo').value;const i=projects.findIndex(x=>x.id===activeProjectId);if(i>=0)projects[i]=data;else projects.push(data);localStorage.setItem(KEY,JSON.stringify({projects,activeProjectId}));renderProjectSelect();}
+function renderProjectSelect(){const el=$('projectSelect');if(!el)return;el.innerHTML=projects.map(p=>`<option value="${p.id}">${esc(p.project||'無題の作品')}</option>`).join('');el.value=activeProjectId;}
+function switchProject(id){save();const next=projects.find(p=>p.id===id);if(!next)return;activeProjectId=id;data=next;renderAll();}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function chars(s=''){return [...String(s).replace(/[\s\u3000]/g,'')].length}
+function rawChars(s=''){return [...String(s)].length}
+let previousManuscriptCount=0;
+function switchView(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.view===id));if(id==='scenes')renderScenes();if(id==='writing')renderWriting();if(id==='progress')renderProgress()}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
+window.switchView=switchView;
+function sceneProgress(s){return s.done?100:(+s.progress||0)}
+function addScene(){const s={id:crypto.randomUUID(),title:`シーン${data.scenes.length+1}`,purpose:'',summary:'',beats:'',details:'',progress:0,done:false,prose:''};data.scenes.push(s);data.selected=s.id;save();renderAll();switchView('scenes')}
+$('addScene').onclick=addScene;
+function renderScenes(){const list=$('sceneList');$('sceneCount').textContent=data.scenes.length+'件';list.innerHTML=data.scenes.length?data.scenes.map((s,i)=>`<div class="scene-entry sortable-card ${s.id===data.selected?'selected':''}" data-id="${s.id}" data-sort-id="${s.id}"><div class="itemtop"><b>${i+1}. ${esc(s.title||'無題')}</b><button class="drag-handle" type="button" aria-label="シーンを並べ替え" title="長押しして移動">≡</button></div><small>${s.done?'完成':sceneProgress(s)+'%'} · ${chars(s.prose)}字</small></div>`).join(''):'<div class="empty">まだシーンがありません。</div>';list.querySelectorAll('[data-id]').forEach(el=>el.onclick=e=>{if(e.target.closest('.drag-handle'))return;data.selected=el.dataset.id;renderScenes()});enableReorder(list,data.scenes,'scenes');const s=data.scenes.find(x=>x.id===data.selected);const ed=$('sceneEditor');if(!s){ed.innerHTML='<div class="empty">シーンを追加すると、ここで設計できます。</div>';return}
+ed.innerHTML=`<div class="itemtop"><div><div class="eyebrow">SCENE ${data.scenes.indexOf(s)+1}</div><h3>シーンの設計メモ</h3></div><button class="btn small danger" id="deleteScene">このシーンを削除</button></div>
+<div class="field"><label>シーン名</label><input id="sTitle" value="${esc(s.title)}"></div>
+<div class="field"><label>このシーンの役割・目的</label><textarea id="sPurpose" placeholder="物語の中で何を起こす場面？">${esc(s.purpose)}</textarea></div>
+<div class="field"><label>場面の概要</label><textarea id="sSummary" placeholder="誰が、どこで、何をする？">${esc(s.summary)}</textarea></div>
+<div class="field"><label>描写・展開の順番（箇条書き可）</label><textarea id="sBeats" placeholder="1. 到着する&#10;2. 会話する&#10;3. 気持ちが変化する">${esc(s.beats)}</textarea></div>
+<div class="field"><label>入れたい描写・台詞・小道具</label><textarea id="sDetails" placeholder="表情、手の動き、匂い、光、台詞の断片など">${esc(s.details)}</textarea></div>
+<div class="row"><div class="field"><label>進捗率：<b id="progressLabel">${sceneProgress(s)}%</b></label><input id="sProgress" type="range" min="0" max="100" value="${sceneProgress(s)}"></div><div class="field" style="flex:0 0 145px"><label>完成</label><select id="sDone"><option value="false" ${!s.done?'selected':''}>未完成</option><option value="true" ${s.done?'selected':''}>完成</option></select></div></div>
+<div class="row"><button class="btn primary" id="openWriting">このシーンを執筆する</button><span class="muted">本文 ${chars(s.prose)}字</span></div>`;
+const bind=(id,key)=>$(id).addEventListener('input',e=>{s[key]=e.target.value;save();if(key==='title')renderScenes()});
+bind('sTitle','title');bind('sPurpose','purpose');bind('sSummary','summary');bind('sBeats','beats');bind('sDetails','details');
+$('sProgress').oninput=e=>{$('progressLabel').textContent=e.target.value+'%';s.progress=+e.target.value;save();renderHome()};
+$('sDone').onchange=e=>{s.done=e.target.value==='true';save();renderScenes();renderHome()};
+$('deleteScene').onclick=()=>{if(confirm('このシーンと本文を削除しますか？')){data.scenes=data.scenes.filter(x=>x.id!==s.id);data.selected=data.scenes[0]?.id||null;save();renderScenes();renderAll()}};
+$('openWriting').onclick=()=>{switchView('writing');$('writeScene').value=s.id;renderWriting()};
+}
+function renderWriting(){const sel=$('writeScene');sel.innerHTML=data.scenes.map(s=>`<option value="${s.id}">${esc(s.title||'無題')}</option>`).join('');if(data.selected&&data.scenes.some(s=>s.id===data.selected))sel.value=data.selected;else if(data.scenes[0])sel.value=data.scenes[0].id;loadWriting()}
+function currentScene(){return data.scenes.find(s=>s.id===$('writeScene').value)}
+function loadWriting(){const s=currentScene();$('manuscript').value=s?.prose||'';$('manuscript').disabled=!s;previousManuscriptCount=chars(s?.prose||'');$('writeChars').textContent=chars(s?.prose||'')+'字';$('rawWriteChars').textContent='空白・改行込み '+rawChars(s?.prose||'')+'字';$('totalWriteChars').textContent='合計 '+data.scenes.reduce((a,x)=>a+chars(x.prose),0)+'字'}
+$('writeScene').onchange=()=>{const s=currentScene();if(s)data.selected=s.id;loadWriting()};
+$('manuscript').oninput=()=>{const s=currentScene();if(!s)return;const nextText=$('manuscript').value,nextCount=chars(nextText),delta=nextCount-previousManuscriptCount;s.prose=nextText;if(delta!==0){const log=data.logs[today()]||{count:0,memo:''};log.count=Math.max(0,(+log.count||0)+delta);data.logs[today()]=log;}previousManuscriptCount=nextCount;save();$('writeChars').textContent=nextCount+'字';$('rawWriteChars').textContent='空白・改行込み '+rawChars(s.prose)+'字';$('totalWriteChars').textContent='合計 '+data.scenes.reduce((a,x)=>a+chars(x.prose),0)+'字';$('autosaveStatus').textContent='自動保存済み · '+new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});renderHome()};
+function addNote(){const body=$('noteBody').value.trim();if(!body)return alert('メモの内容を入力してください');data.notes.unshift({id:crypto.randomUUID(),title:$('noteTitle').value,body,type:$('noteType').value,date:today()});$('noteTitle').value='';$('noteBody').value='';save();renderNotes()}
+$('addNote').onclick=addNote;
 
-  function fmt(v){
-    if(!v)return'まだ記録されていません';
-    const d=new Date(v); if(Number.isNaN(d.getTime()))return'まだ記録されていません';
-    return d.toLocaleString('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
-  }
-  function status(){
-    if(saved)saved.textContent=fmt(localStorage.getItem(SAVED_AT_KEY));
-    if(backed)backed.textContent=fmt(localStorage.getItem(BACKUP_AT_KEY));
-  }
-  function state(s){
-    if(!dot)return;
-    dot.classList.remove('saved','saving');
-    if(s==='saved')dot.classList.add('saved');
-    if(s==='saving')dot.classList.add('saving');
-  }
+function enableReorder(container, array, kind){
+ let dragged=null, longTimer=null, startX=0, startY=0, active=false, pointerId=null;
+ const handleSelector='.drag-handle';
+ const finish=()=>{
+   if(longTimer){clearTimeout(longTimer);longTimer=null}
+   if(dragged){dragged.classList.remove('dragging');container.querySelectorAll('.drop-target').forEach(x=>x.classList.remove('drop-target'))}
+   dragged=null;active=false;pointerId=null;
+ };
+ const moveTo=(target)=>{
+   if(!dragged||!target||target===dragged||!target.matches('[data-sort-id]'))return;
+   const from=array.findIndex(x=>x.id===dragged.dataset.sortId),to=array.findIndex(x=>x.id===target.dataset.sortId);
+   if(from<0||to<0)return;
+   const rect=target.getBoundingClientRect();
+   const after=(kind==='notes' ? (event.clientY>rect.top+rect.height/2) : (event.clientY>rect.top+rect.height/2));
+   let insertAt=to+(after?1:0);
+   const item=array.splice(from,1)[0];
+   if(from<insertAt)insertAt--;
+   array.splice(Math.max(0,Math.min(insertAt,array.length)),0,item);
+   if(kind==='notes')renderNotes();else renderScenes();
+   dragged=null;active=false;
+ };
+ container.querySelectorAll(handleSelector).forEach(handle=>{
+   handle.addEventListener('pointerdown',e=>{
+     if(e.pointerType==='mouse'&&e.button!==0)return;
+     const card=handle.closest('[data-sort-id]');if(!card)return;
+     startX=e.clientX;startY=e.clientY;pointerId=e.pointerId;
+     longTimer=setTimeout(()=>{dragged=card;active=true;card.classList.add('dragging');try{handle.setPointerCapture(e.pointerId)}catch(_){}},e.pointerType==='mouse'?0:320);
+   });
+   handle.addEventListener('pointermove',e=>{
+     if(pointerId!==e.pointerId)return;
+     if(!active&&longTimer&&Math.hypot(e.clientX-startX,e.clientY-startY)>12){clearTimeout(longTimer);longTimer=null;return}
+     if(!active||!dragged)return;
+     const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-sort-id]');
+     container.querySelectorAll('.drop-target').forEach(x=>x.classList.remove('drop-target'));
+     if(target&&target!==dragged)target.classList.add('drop-target');
+   });
+   handle.addEventListener('pointerup',e=>{
+     if(pointerId!==e.pointerId)return;
+     if(active&&dragged){
+       const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-sort-id]');
+       if(target&&target!==dragged){
+         const from=array.findIndex(x=>x.id===dragged.dataset.sortId),to=array.findIndex(x=>x.id===target.dataset.sortId);
+         const rect=target.getBoundingClientRect(),after=e.clientY>rect.top+rect.height/2;
+         let at=to+(after?1:0);const item=array.splice(from,1)[0];if(from<at)at--;array.splice(Math.max(0,Math.min(at,array.length)),0,item);
+         save();if(kind==='notes')renderNotes();else renderScenes();
+       }else finish();
+     }else finish();
+   });
+   handle.addEventListener('pointercancel',finish);
+ });
+}
 
-  const nativeSet=Storage.prototype.setItem;
-  Storage.prototype.setItem=function(key,value){
-    nativeSet.call(this,key,value);
-    if(this===localStorage && key===STORAGE_KEY){
-      nativeSet.call(this,SAVED_AT_KEY,new Date().toISOString());
-      status(); state('saved');
-    }
-  };
-
-  function backup(){
-    const data={backupVersion:3,exportedAt:new Date().toISOString(),app:'NOVEL WORKSPACE',localStorage:{}};
-    for(let i=0;i<localStorage.length;i++){
-      const k=localStorage.key(i);
-      if(k && (k===STORAGE_KEY || k.startsWith('novelWorkspace') || k.startsWith('novel-workspace')))
-        data.localStorage[k]=localStorage.getItem(k);
-    }
-    const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
-    const url=URL.createObjectURL(blob), d=new Date(), p=n=>String(n).padStart(2,'0');
-    const name=`novel-backup-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.json`;
-    const a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
-    nativeSet.call(localStorage,BACKUP_AT_KEY,d.toISOString()); status(); state('saved');
-  }
-
-  function restore(){
-    const input=$('restoreFile'); input.click();
-  }
-
-  $('backupBtn')?.addEventListener('click',backup);
-  $('restoreBtn')?.addEventListener('click',restore);
-
-  $('restoreFile')?.addEventListener('change',e=>{
-    const file=e.target.files?.[0]; if(!file)return;
-    const reader=new FileReader();
-    reader.onload=()=>{
-      try{
-        const imported=JSON.parse(reader.result);
-        if(!imported || typeof imported!=='object' || !imported.localStorage || typeof imported.localStorage!=='object')throw new Error();
-        if(!confirm('バックアップからデータを復元します。\\n\\n現在のブラウザ保存データはバックアップ内容で上書きされます。\\n復元前に現在のデータをバックアップしておくことをおすすめします。\\n\\n復元しますか？'))return;
-        state('saving');
-        Object.entries(imported.localStorage).forEach(([k,v])=>nativeSet.call(localStorage,k,v));
-        nativeSet.call(localStorage,SAVED_AT_KEY,new Date().toISOString());
-        status(); state('saved');
-        alert('バックアップを復元しました。ページを再読み込みします。');
-        location.reload();
-      }catch(err){alert('このファイルは有効なバックアップとして読み込めませんでした。');}
-      finally{e.target.value='';}
-    };
-    reader.readAsText(file);
-  });
-
-  status(); state('saved');
-})();
+function renderNotes(){$('noteCount').textContent=data.notes.length+'件';$('notes').innerHTML=data.notes.length?data.notes.map(n=>`<div class="sticky-note sortable-card" data-sort-id="${n.id}"><div class="itemtop"><b>${esc(n.title||n.type)}</b><button class="drag-handle" type="button" aria-label="付箋を並べ替え" title="長押しして移動">≡</button></div><div style="margin-top:7px">${esc(n.body)}</div><footer><span>${esc(n.type)} · ${n.date}</span><button class="btn small danger" data-del="${n.id}">削除</button></footer></div>`).join(''):'<div class="empty">付箋はまだありません。</div>';document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{data.notes=data.notes.filter(n=>n.id!==b.dataset.del);save();renderNotes()});enableReorder($('notes'),data.notes,'notes')}
+$('saveToday').onclick=()=>{data.logs[today()]={count:Math.max(0,+$('todayCount').value||0),memo:$('todayMemo').value};save();renderProgress();renderHome();alert('今日の記録を保存しました')};
+function renderHome(){const total=data.scenes.reduce((a,s)=>a+chars(s.prose),0),done=data.scenes.filter(s=>s.done).length,avg=data.scenes.length?Math.round(data.scenes.reduce((a,s)=>a+sceneProgress(s),0)/data.scenes.length):0;$('statScenes').textContent=data.scenes.length;$('statChars').textContent=total.toLocaleString('ja-JP');$('statDone').textContent=done;$('overall').textContent=avg+'%';$('overallBar').style.width=avg+'%';const days=data.deadline?Math.ceil((new Date(data.deadline+'T00:00:00')-new Date(today()+'T00:00:00'))/86400000):null;$('statDays').textContent=days===null?'—':days<0?'過ぎました':days+'日';$('deadlineLabel').textContent=data.deadline||'締切未設定';$('recentScenes').innerHTML=data.scenes.length?data.scenes.slice(-4).reverse().map(s=>`<div class="item"><div class="itemtop"><b>${esc(s.title)}</b><span class="tag">${s.done?'完成':sceneProgress(s)+'%'}</span></div><div class="progress"><span style="width:${sceneProgress(s)}%"></span></div></div>`).join(''):'<div class="empty">シーンを追加すると、ここに表示されます。</div>';const log=data.logs[today()];$('todayCount').value=log?.count??'';$('todayMemo').value=log?.memo??'';renderWeek()}
+function renderWeek(){let out='<div>';for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,v=data.logs[k]?.count||0;out+=`<div class="dayrow"><span>${k.slice(5).replace('-','/')}（${'日月火水木金土'[d.getDay()]}）</span><div class="progress"><span style="width:${Math.min(100,v/Math.max(1,...Object.values(data.logs).map(x=>x.count||0))*100)}%"></span></div><b style="text-align:right">${v.toLocaleString()}字</b></div>`} $('weekChart').innerHTML=out+'</div>'}
+function renderProgress(){const entries=Object.entries(data.logs).sort((a,b)=>b[0].localeCompare(a[0]));$('dailyLog').innerHTML=entries.length?entries.map(([d,v])=>`<div class="item"><div class="itemtop"><b>${d}</b><span class="tag">${(v.count||0).toLocaleString()}字</span></div>${v.memo?`<p>${esc(v.memo)}</p>`:''}</div>`).join(''):'<div class="empty">日々の記録はまだありません。</div>';$('targetChars').value=data.target||'';$('projectMemo').value=data.memo||'';const total=data.scenes.reduce((a,s)=>a+chars(s.prose),0);$('targetSummary').textContent=data.target?`本文 ${total.toLocaleString()}字 / 目標 ${data.target.toLocaleString()}字（${Math.min(100,Math.round(total/data.target*100))}%）`:'目標未設定';renderCalendar()}
+function renderCalendar(){let start=new Date();start.setDate(start.getDate()-start.getDay());let html='';'日月火水木金土'.split('').forEach(x=>html+=`<div class="muted" style="text-align:center">${x}</div>`);for(let i=0;i<35;i++){let d=new Date(start);d.setDate(start.getDate()+i);let k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,log=data.logs[k];html+=`<div class="calday ${k===today()?'today':''}"><b>${d.getMonth()+1}/${d.getDate()}</b>${log?`<small>${log.count||0}字</small>`:''}${k===data.deadline?'<small>締切</small>':''}</div>`} $('calendar').innerHTML=html}
+$('projectName').oninput=()=>{data.project=$('projectName').value;save()};$('deadline').onchange=()=>{data.deadline=$('deadline').value;save();renderHome();renderCalendar()};$('targetChars').oninput=()=>{data.target=+$('targetChars').value||0;save();renderProgress()};$('projectMemo').oninput=()=>{data.memo=$('projectMemo').value;save()};
+$('exportBtn').onclick=()=>{save();const blob=new Blob([JSON.stringify({projects,activeProjectId},null,2)],{type:'application/json'});download(blob,'yohaku_all_projects_backup.json')};
+$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const v=JSON.parse(await f.text());if(v?.projects&&Array.isArray(v.projects)){projects=v.projects;activeProjectId=v.activeProjectId||v.projects[0]?.id;data=projects.find(x=>x.id===activeProjectId)||projects[0];}else if(v&&Array.isArray(v.scenes)&&Array.isArray(v.notes)){data={...data,...v,id:v.id||'p-'+Date.now()};projects.push(data);activeProjectId=data.id;}else throw Error();save();renderAll();alert('バックアップを読み込みました')}catch(err){alert('読み込めないファイルです')}e.target.value=''};
+$('exportText').onclick=()=>{const text=data.scenes.map((s,i)=>`# ${i+1}. ${s.title}\n\n${s.prose||''}`).join('\n\n--------------------\n\n');download(new Blob([text],{type:'text/plain;charset=utf-8'}),`${data.project||'原稿'}_本文.txt`)};
+function download(blob,name){const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+function renderAll(){ renderProjectSelect();$('projectName').value=data.project||'';$('deadline').value=data.deadline||'';$('targetChars').value=data.target||'';$('projectMemo').value=data.memo||'';renderHome();renderNotes();renderScenes();renderWriting();renderProgress()}
+$('projectSelect').onchange=e=>switchProject(e.target.value);$('newProject').onclick=()=>{save();const name=prompt('新しい作品のタイトルを入力してください','2月刊行 文庫本');if(!name)return;const fresh={id:'p-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),project:name,deadline:'',notes:[],scenes:[],logs:{},target:0,memo:'',selected:null};projects.push(fresh);activeProjectId=fresh.id;data=fresh;renderAll();};
+load();renderAll();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){navigator.serviceWorker.register('./sw.js').then(()=>{$('appMode').textContent='ホーム画面に追加できるアプリ版 · オフライン利用対応'}).catch(()=>{});}
+if(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone){$('appMode').textContent='ホーム画面から起動中 · アプリ表示';}
 </script>
-
-</body>
-</html>
+</body></html>

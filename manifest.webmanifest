@@ -1,0 +1,18 @@
+{
+  "name": "余白｜同人原稿ワークスペース",
+  "short_name": "余白",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f2f0",
+  "theme_color": "#242331",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
